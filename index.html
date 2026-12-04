@@ -1,39 +1,136 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090a13"><title>SimpMusic Web</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111114">
+  <meta name="description" content="SimpMusic Web — responsywna adaptacja interfejsu muzycznego.">
+  <title>SimpMusic Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="ambient a1"></div><div class="ambient a2"></div>
-<div class="app">
-<aside class="sidebar glass">
-  <a class="brand" href="#"><span class="brand-icon">♫</span><span>Simp<span>Music</span></span></a>
-  <div class="nav-label">MENU</div>
-  <button class="nav active" data-view="home">⌂ <span>Odkrywaj</span></button>
-  <button class="nav" data-view="search">⌕ <span>Szukaj</span></button>
-  <button class="nav" data-view="library">▤ <span>Twoja biblioteka</span></button>
-  <div class="nav-label">TWOJA MUZYKA</div>
-  <button class="nav" data-view="favorites">♡ <span>Polubione</span></button>
-  <button class="nav" data-view="history">◷ <span>Ostatnio grane</span></button>
-  <div class="sidebar-bottom"><div class="source-note"><span class="pulse"></span> Źródła online</div><small>Bez konta · Bez klucza Google API</small></div>
-</aside>
-<main class="main">
-<header class="topbar"><div class="crumb">Twoja przestrzeń muzyczna</div><div class="top-actions"><span class="source-pill">DUAL SOURCE</span><button class="icon-btn" id="themeBtn" title="Zmień motyw">◐</button></div></header>
-<section class="hero glass" id="hero"><div class="hero-copy"><div class="eyebrow">YOUR SOUND. YOUR SPACE.</div><h1>Muzyka, która<br><em>jest Twoja.</em></h1><p>Szukaj utworów, odkrywaj nowe brzmienia i buduj własną bibliotekę.</p><button class="primary" id="heroSearch">Odkrywaj muzykę <b>↗</b></button></div><div class="hero-orb"><div class="orb-ring"></div><div class="orb-core">♫</div><span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♬</span></div></section>
-<section class="search-panel glass" id="searchPanel"><div class="section-head"><div><div class="eyebrow">WYSZUKIWARKA</div><h2>Znajdź swój vibe</h2></div><span class="muted">Wybierz źródło</span></div>
-<div class="searchbar"><span>⌕</span><input id="query" placeholder="Wpisz wykonawcę lub tytuł, np. Pezet..." autocomplete="off"><button id="searchBtn" class="primary">Szukaj</button></div>
-<div class="source-tabs"><button class="source-tab selected" data-source="audius">Audius <small>otwarty katalog</small></button><button class="source-tab" data-source="soundcloud">SoundCloud <small>linki i podglądy</small></button><button class="source-tab" data-source="youtube">YouTube <small>awaryjnie, tylko odtwarzanie</small></button></div>
-<div class="notice" id="sourceNotice">Audius: wyszukiwanie przez publiczne API. Dostępność i katalog zależą od serwerów Audius.</div>
-<div class="link-import"><input id="mediaUrl" placeholder="Wklej link do utworu z YouTube lub SoundCloud (bez wyszukiwania)"><button id="openUrl" class="mini">Odtwórz link ↗</button></div>
-</section>
-<section class="results-section"><div class="section-head"><div><div class="eyebrow">DLA CIEBIE</div><h2 id="resultsTitle">Popularne wyszukiwania</h2></div><span class="muted" id="resultCount"></span></div><div id="status" class="status">Wpisz wykonawcę lub tytuł, aby rozpocząć.</div><div class="track-list" id="results"></div></section>
-<section class="lyrics glass"><div class="section-head"><div><div class="eyebrow">SŁOWA UTWORU</div><h2>Tekst piosenki</h2></div><span class="muted">LRCLIB</span></div><div id="lyricsText" class="lyrics-text">Wybierz utwór, aby spróbować znaleźć jego tekst.</div></section>
-</main>
-<aside class="rightbar glass"><div class="section-head"><div><div class="eyebrow">NOW PLAYING</div><h3>Odtwarzacz</h3></div><span class="live-dot"></span></div><div class="artwork" id="artwork"><span>♫</span></div><div class="now-title" id="nowTitle">Nic nie gra</div><div class="now-artist" id="nowArtist">Wybierz utwór z listy</div><div id="playerMount" class="player-mount"></div><div class="player-controls"><button id="prevBtn">Ⅱ</button><button id="playBtn" class="play-main">▶</button><button id="nextBtn">≫</button></div><div class="player-hint" id="playerHint">Wybierz utwór, aby rozpocząć odtwarzanie.</div><div class="queue-head"><h3>Kolejka</h3><button id="clearQueue">Wyczyść</button></div><div id="queue" class="queue"></div></aside>
-</div>
-<script src="app.js"></script>
-</body></html>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="SimpMusic Web — strona główna">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Simp<span class="brand-light">Music</span></span>
+        <small>WEB</small>
+      </a>
+      <div class="side-scroll">
+        <p class="nav-label">MENU</p>
+        <nav class="main-nav">
+          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Strona główna</button>
+          <button class="nav-item" data-view="search"><span class="nav-icon">⌕</span>Odkrywaj</button>
+          <button class="nav-item" data-view="charts"><span class="nav-icon">▥</span>Rankingi</button>
+        </nav>
+        <div class="nav-divider"></div>
+        <div class="library-heading"><p class="nav-label">TWOJA BIBLIOTEKA</p><button id="newPlaylist" class="tiny-add" title="Utwórz playlistę">＋</button></div>
+        <nav class="main-nav">
+          <button class="nav-item" data-view="liked"><span class="nav-icon">♡</span>Polubione utwory</button>
+          <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span>Ostatnio słuchane</button>
+          <button class="nav-item" data-view="queue"><span class="nav-icon">≡</span>Kolejka</button>
+        </nav>
+        <div id="playlistNav" class="playlist-nav"></div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="profile-chip"><div class="avatar">S</div><div><b>Twoja muzyka</b><span>Biblioteka lokalna</span></div><span class="more">•••</span></div>
+        <button class="nav-item settings-link" data-view="settings"><span class="nav-icon">⚙</span>Ustawienia</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span><b>SimpMusic</b></div>
+        <div class="top-search" id="searchBox">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="Szukaj utworów, wykonawców i albumów..." autocomplete="off">
+          <kbd>CTRL K</kbd>
+          <button id="clearSearch" class="clear-search" aria-label="Wyczyść wyszukiwanie">×</button>
+        </div>
+        <div class="top-actions">
+          <button id="themeToggle" class="icon-button" title="Zmień motyw">◐</button>
+          <button id="settingsTop" class="icon-button" title="Ustawienia">⚙</button>
+        </div>
+      </header>
+
+      <div class="content-scroll" id="contentScroll">
+        <section id="homeView" class="view active">
+          <div class="welcome-row">
+            <div><p class="eyebrow">TWOJA MUZYKA, TWÓJ KLIMAT</p><h1>Witaj ponownie<span class="accent-dot">.</span></h1><p class="subheading">Odkrywaj brzmienia i wracaj do ulubionych utworów.</p></div>
+            <div class="date-pill"><span class="live-dot"></span> Twoja przestrzeń muzyczna</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-copy"><span class="hero-kicker">SIMP MUSIC WEB</span><h2>Znajdź swój<br><em>następny vibe.</em></h2><p>Wyszukuj muzykę, twórz kolejkę i zapisuj ulubione kawałki.</p><button class="primary-button" id="heroExplore">Odkrywaj muzykę <span>↗</span></button></div>
+            <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-disc"><div class="disc-center">SM</div></div><div class="sound-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="hero-glow"></div>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">NA DOBRY POCZĄTEK</p><h2>Popularne teraz</h2></div><button class="text-button" id="loadPopular">Odśwież <span>↗</span></button></div>
+          <div id="popularGrid" class="album-grid">
+            <div class="loading-card"><span class="loader"></span><p>Ładowanie propozycji...</p></div>
+          </div>
+          <div class="section-heading lower-heading"><div><p class="eyebrow">SZYBKI DOSTĘP</p><h2>Twoja kolekcja</h2></div></div>
+          <div class="quick-grid">
+            <button class="quick-card liked-quick" data-view="liked"><span class="quick-icon">♡</span><span><b>Polubione utwory</b><small id="likedCount">0 utworów</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card recent-quick" data-view="recent"><span class="quick-icon">◷</span><span><b>Ostatnio słuchane</b><small>Twoje ostatnie odsłuchy</small></span><span class="quick-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <section id="searchView" class="view">
+          <div class="page-heading"><p class="eyebrow">ODKRYWAJ</p><h1>Znajdź coś <span class="accent-text">dobrego.</span></h1><p>Wpisz tytuł, artystę lub album. Wyniki pochodzą z katalogu Apple Music/iTunes.</p></div>
+          <div class="search-large"><span>⌕</span><input id="searchInputLarge" type="search" placeholder="Np. Pezet, Taco Hemingway, Dawid Podsiadło..."><button id="searchSubmit" class="primary-button">Szukaj</button></div>
+          <div id="searchStatus" class="status-line">Wpisz frazę, aby rozpocząć wyszukiwanie.</div>
+          <div id="searchResults" class="track-list"></div>
+        </section>
+
+        <section id="chartsView" class="view">
+          <div class="page-heading"><p class="eyebrow">NA TOPIE</p><h1>Rankingi<span class="accent-dot">.</span></h1><p>Popularne wydania dostępne w katalogu iTunes.</p></div>
+          <div id="chartsGrid" class="album-grid"></div>
+        </section>
+
+        <section id="likedView" class="view">
+          <div class="collection-banner liked-banner"><div class="collection-icon">♡</div><div><p class="eyebrow">TWOJA BIBLIOTEKA</p><h1>Polubione utwory</h1><p id="likedDescription">Zapisane kawałki w jednym miejscu.</p></div></div>
+          <div id="likedResults" class="track-list"></div>
+        </section>
+
+        <section id="recentView" class="view">
+          <div class="page-heading"><p class="eyebrow">HISTORIA</p><h1>Ostatnio słuchane<span class="accent-dot">.</span></h1></div>
+          <div id="recentResults" class="track-list"></div>
+        </section>
+
+        <section id="queueView" class="view">
+          <div class="page-heading"><p class="eyebrow">ODTWARZANIE</p><h1>Twoja kolejka<span class="accent-dot">.</span></h1><p>Utwory oczekujące na odtworzenie.</p></div>
+          <div id="queueResults" class="track-list"></div>
+        </section>
+
+        <section id="settingsView" class="view">
+          <div class="page-heading"><p class="eyebrow">PERSONALIZACJA</p><h1>Ustawienia<span class="accent-dot">.</span></h1><p>Dostosuj wygląd i zachowanie SimpMusic Web.</p></div>
+          <div class="settings-panel">
+            <div class="setting-row"><div><b>Wygląd aplikacji</b><small>Wybierz jasny lub ciemny motyw.</small></div><button id="themeSetting" class="setting-control">Ciemny ◐</button></div>
+            <div class="setting-row"><div><b>Źródło katalogu</b><small>Wyszukiwanie i krótkie podglądy audio.</small></div><span class="setting-value">iTunes Search API</span></div>
+            <div class="setting-row"><div><b>Dane lokalne</b><small>Polubienia, historia i playlisty są przechowywane w tej przeglądarce.</small></div><button id="clearData" class="setting-control danger">Wyczyść dane</button></div>
+            <div class="about-note"><b>O tej adaptacji</b><p>To niezależna, przeglądarkowa adaptacja interfejsu. Nie jest oficjalną aplikacją SimpMusic i nie łączy się z prywatnym API YouTube Music. Dostępne podglądy audio zależą od katalogu iTunes.</p></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="now-playing" id="nowPlaying">
+    <div class="np-track"><div class="np-cover" id="npCover"><span>♪</span></div><div class="np-meta"><b id="npTitle">Wybierz utwór</b><span id="npArtist">SimpMusic Web</span></div><button id="npLike" class="np-like" title="Polub utwór">♡</button></div>
+    <div class="np-center"><div class="player-controls"><button id="shuffleBtn" class="subtle-control" title="Losowo">⤨</button><button id="prevBtn" class="control-button" title="Poprzedni">|◀</button><button id="playBtn" class="play-button" title="Odtwórz">▶</button><button id="nextBtn" class="control-button" title="Następny">▶|</button><button id="repeatBtn" class="subtle-control" title="Powtarzaj">↻</button></div><div class="progress-row"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:30</span></div></div>
+    <div class="np-extra"><button id="queueToggle" class="icon-button" title="Kolejka">≡</button><span class="volume-icon">◖</span><input id="volume" type="range" min="0" max="1" step=".01" value=".8"></div>
+  </div>
+  <nav class="mobile-nav">
+    <button class="mobile-nav-item active" data-view="home"><span>⌂</span>Główna</button>
+    <button class="mobile-nav-item" data-view="search"><span>⌕</span>Szukaj</button>
+    <button class="mobile-nav-item" data-view="liked"><span>♡</span>Polubione</button>
+    <button class="mobile-nav-item" data-view="queue"><span>≡</span>Kolejka</button>
+  </nav>
+  <audio id="audioPlayer" preload="none"></audio>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
