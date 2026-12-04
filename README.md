@@ -1,39 +1,40 @@
-# SimpMusic Web — Liquid Edition
+# SimpMusic Web — Dual Source
 
-Niezależny, przeglądarkowy projekt społecznościowy inspirowany funkcjonalnością odtwarzaczy muzycznych. To nie jest oficjalne wydanie SimpMusic ani produkt powiązany z jego twórcami.
+Darmowy, statyczny odtwarzacz muzyki do hostowania na GitHub Pages. Nie wymaga konta, backendu ani klucza API.
 
-## Uruchomienie na GitHub Pages
+## Źródła
 
-1. Rozpakuj archiwum.
-2. Wgraj `index.html`, `style.css` i `app.js` do głównego katalogu repozytorium.
-3. W GitHub przejdź do **Settings → Pages**.
-4. Wybierz **Deploy from a branch**, gałąź `main` i katalog `/ (root)`.
-5. Zapisz. Po publikacji otwórz adres Pages.
+1. **Wikimedia Commons** — wyszukiwanie plików audio przez publiczne MediaWiki API. Bez reklam w samym pliku audio, ale dostępność i licencja zależą od konkretnego pliku. Zawsze sprawdź stronę pliku i warunki licencji przed ponownym wykorzystaniem.
+2. **YouTube** — wyszukiwanie przez publiczne instancje Invidious, a odtwarzanie przez oficjalny YouTube IFrame Player. YouTube może wyświetlać reklamy, ograniczać odtwarzanie lub nie pozwalać na osadzenie danego filmu.
 
-## Wyszukiwanie
+Aplikacja nie omija reklam, płatnych funkcji ani zabezpieczeń platform.
 
-Wyszukiwanie używa YouTube Data API v3. Utwórz projekt w Google Cloud, włącz YouTube Data API v3, wygeneruj klucz API i wklej go w Ustawieniach aplikacji.
+## Publikacja na GitHub Pages
 
-**Bezpieczeństwo klucza:** aplikacja statyczna nie może ukryć klucza API. Ogranicz go w Google Cloud do YouTube Data API v3, ustaw limity i nie używaj klucza z uprawnieniami do innych usług. Każdy odwiedzający może odczytać klucz zapisany po stronie przeglądarki.
+1. Rozpakuj ZIP.
+2. Otwórz repozytorium GitHub, w którym chcesz opublikować stronę.
+3. Prześlij `index.html`, `style.css`, `app.js` i `README.md` do katalogu głównego repozytorium (nie sam folder nadrzędny).
+4. Wejdź w **Settings → Pages**.
+5. W sekcji **Build and deployment** wybierz **Deploy from a branch**.
+6. Wybierz gałąź `main` i katalog `/ (root)`, następnie zapisz.
+7. Po chwili strona będzie dostępna pod adresem GitHub Pages.
 
-## Funkcje w tej wersji
+## Ważne ograniczenia
 
-- Liquid Glass UI, responsywny układ
-- wyszukiwanie filmów muzycznych przez YouTube Data API
-- odtwarzanie przez oficjalny YouTube IFrame Player
-- kolejka, historia, ulubione i playlisty w localStorage
-- wyszukiwanie tekstów przez LRCLIB
-- podstawowe sterowanie odtwarzaniem, głośnością i pozycją
+- Publiczne instancje Invidious są niezależnymi usługami. Mogą być przeciążone, wyłączone, blokować żądania z przeglądarki albo zmieniać API. Jeśli YouTube nie działa, otwórz Ustawienia i wklej adres działającej instancji Invidious.
+- GitHub Pages jest hostingiem statycznym. Nie ma tu własnego serwera-proxy ani sekretów API.
+- YouTube jest odtwarzany przez oficjalny iframe; reklamy i ograniczenia są kontrolowane przez YouTube.
+- Katalog Commons jest mniejszy niż YouTube i zawiera różne rodzaje nagrań, nie tylko popularne piosenki.
+- Playlisty, historia i ulubione są przechowywane w `localStorage` tej przeglądarki. Nie synchronizują się automatycznie między urządzeniami.
+- Teksty są wyszukiwane przez LRCLIB; nie każdy utwór ma dostępny tekst.
+- Aplikacja używa Google Fonts; jeśli czcionki zewnętrzne są zablokowane, użyje czcionek systemowych.
 
-## Ograniczenia
+## Prywatność
 
-- To statyczna strona GitHub Pages — nie ma własnego backendu ani synchronizacji między urządzeniami.
-- Odtwarzanie realizuje oficjalny osadzony odtwarzacz YouTube. Mogą być widoczne jego ograniczenia, reklamy, regionalne blokady lub ograniczenia danego filmu.
-- Nie ma odtwarzania w tle gwarantowanego jak w natywnej aplikacji.
-- Korektor EQ nie jest dostępny dla dźwięku z zewnętrznego, cross-origin iframe YouTube.
-- Teksty zależą od dostępności w LRCLIB i mogą nie być zsynchronizowane.
-- Klucz YouTube API jest przechowywany lokalnie w przeglądarce.
+Wyszukiwane hasła są wysyłane do wybranych źródeł (Wikimedia Commons i/lub skonfigurowana instancja Invidious). Odtwarzanie YouTube łączy się z usługami YouTube. Dane biblioteki pozostają lokalnie w przeglądarce.
 
-## Licencja i nazwa
+## Pliki
 
-SimpMusic (oryginalny projekt) jest udostępniany na GPL-3.0. Ten prototyp zawiera nowo napisany kod interfejsu i integracji, nie kopiuje kodu Kotlin aplikacji. Jeśli później zostanie włączony kod źródłowy SimpMusic, należy zachować jego licencję GPL-3.0 i odpowiednie informacje o autorach. Nazwa „SimpMusic Web” w tym prototypie ma charakter opisowy; projekt jest nieoficjalny.
+- `index.html` — struktura aplikacji
+- `style.css` — wygląd Liquid Glass
+- `app.js` — wyszukiwanie, odtwarzanie, biblioteka i ustawienia
